@@ -760,3 +760,29 @@ Dalsi krok:
 - Prihlasit GitHub konektor alebo dodat URL prazdneho GitHub repozitara.
 - Nasledne nastavit `origin` a pushnut vetvu `main`.
 - Potom napojit repozitar na Vercel a nastavit produkcne env premenne.
+
+## 2026-05-13: GitHub to Vercel automaticke deploye
+
+Rozsah:
+
+- Otestovane doplnky GitHub, Vercel a Supabase.
+- GitHub konektor vidi repo `jozinko6/jasterka-hlohovec-app` aj `jozinko6/jasterka`.
+- Vercel projekt `jasterka` je napojeny na GitHub repo `jozinko6/jasterka`.
+- Lokalne bol pridany remote `vercel` na `https://github.com/jozinko6/jasterka.git`.
+- Historia lokalneho projektu a Vercel-linked repozitara bola zosuladena cez merge commit, bez force pushu.
+- Pôvodne repo `jozinko6/jasterka-hlohovec-app` ostalo ako remote `github-hlohovec`.
+- `origin` teraz smeruje na Vercel-linked repo `jozinko6/jasterka`.
+- Buduce lokalne zmeny staci commitnut a pushnut na `origin/main`; Vercel ich automaticky deployne.
+
+Overenie:
+
+- Push na `jozinko6/jasterka` spustil Vercel deployment `dpl_BV8KA5iuEuAaPEy9jRxvfZwYYoMi`.
+- Deployment skoncil stavom `READY`.
+- Produkcne aliasy:
+  - `https://jasterka.vercel.app`
+  - `https://jasterka-jozinko6s-projects.vercel.app`
+  - `https://jasterka-git-main-jozinko6s-projects.vercel.app`
+
+Poznamka:
+
+- Supabase konektor funguje. Existujuci Supabase projekt `jozinko6's Project` je v regione `eu-north-1`, ale je v stave `INACTIVE`.
